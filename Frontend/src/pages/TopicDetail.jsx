@@ -224,7 +224,7 @@ export default function TopicDetail() {
 
       {/* Content Rendering: Resources or Quiz */}
       {activeTab === 'quiz' ? (
-        <SelfCheckQuiz topicId={id} />
+        <SelfCheckQuiz topicId={id} topicTitle={topic.topic_title} />
       ) : (
         <div>
           {filteredResources.length === 0 ? (

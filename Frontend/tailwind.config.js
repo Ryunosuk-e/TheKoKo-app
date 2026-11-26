@@ -8,28 +8,35 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554',
+          50: '#eef6ff',
+          100: '#d9ebff',
+          200: '#bcddff',
+          300: '#8ec8ff',
+          400: '#58a9ff',
+          500: '#2f86ff',
+          600: '#1864f7',
+          700: '#114fe3',
+          800: '#1440b8',
+          900: '#163a91',
+          950: '#0d2153',
         },
-        accent: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
+        koko: {
+          blue: '#1864f7',
+          deep: '#0d2153',
+          purple: '#7c3aed',
+          cyan: '#06b6d4',
+          accent: '#10b981',
+          card: '#ffffff',
+          bg: '#f8fafc',
         }
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      boxShadow: {
+        'glow-blue': '0 10px 25px -5px rgba(24, 100, 247, 0.3)',
+        'glow-purple': '0 10px 25px -5px rgba(124, 58, 237, 0.3)',
+        'card-soft': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
       }
     },
   },
