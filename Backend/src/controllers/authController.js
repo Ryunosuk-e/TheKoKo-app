@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'unilearn_academic_discovery_super_secret_jwt_key_2026_unilag_ui_oau';
+const JWT_SECRET = process.env.JWT_SECRET || 'thekoko_academic_discovery_super_secret_jwt_key_2026_unilag_ui_oau';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
 /**
@@ -16,16 +16,13 @@ async function register(req, res, next) {
       return res.status(400).json({ success: false, message: 'Please provide full name, email, and password.' });
     }
 
-    // Role check: prevent arbitrary admin registration without secret or check
     const allowedRole = ['student', 'lecturer'].includes(role) ? role : 'student';
 
-    // Check existing email
     const existing = await db.query('SELECT id FROM users WHERE email = $1', [email.toLowerCase().trim()]);
     if (existing.rows.length > 0) {
       return res.status(400).json({ success: false, message: 'An account with this email address already exists.' });
     }
 
-    // Hash password
     const salt = await bcrypt.genSalt(10);
     const password_hash = await bcrypt.hash(password, salt);
 
@@ -51,10 +48,9 @@ async function register(req, res, next) {
       expiresIn: JWT_EXPIRES_IN
     });
 
-    // Send welcome notification
     await db.query(
       `INSERT INTO notifications (user_id, title, message, type, link)
-       VALUES ($1, 'Welcome to UniLearn!', 'Welcome to UniLearn! Explore courses, approved lecture notes, and internet learning resources.', 'system', '/dashboard')`,
+       VALUES ($1, 'Welcome to TheKoKo!', 'Welcome to TheKoKo! Explore courses, approved lecture notes, and internet learning resources.', 'system', '/dashboard')`,
       [user.id]
     );
 

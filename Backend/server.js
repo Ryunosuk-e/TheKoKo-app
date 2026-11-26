@@ -49,7 +49,7 @@ app.get('/api/health', async (req, res) => {
     const dbTest = await db.query('SELECT NOW() as current_time');
     res.json({
       status: 'healthy',
-      service: 'UniLearn Academic Discovery Platform API',
+      service: 'TheKoKo Academic Discovery Platform API',
       timestamp: dbTest.rows[0].current_time,
       version: '1.0.0'
     });
@@ -85,7 +85,7 @@ app.use(errorHandler);
 // Start server
 app.listen(PORT, () => {
   console.log(`====================================================`);
-  console.log(`🎓 UniLearn Backend API running on port ${PORT}`);
+  console.log(`🎓 TheKoKo Backend API running on port ${PORT}`);
   console.log(`🌍 Health Check: http://localhost:${PORT}/api/health`);
   console.log(`🚀 Academic Resource Discovery Platform Ready!`);
   console.log(`====================================================`);

@@ -3,19 +3,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
 import { 
-  GraduationCap, 
+  Sparkles, 
   Search, 
   Bookmark, 
   Bell, 
   BookOpen, 
-  Sparkles, 
   User, 
   LogOut, 
   Menu, 
   X, 
   ShieldCheck, 
   Award,
-  Layers
+  Layers,
+  GraduationCap
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -42,14 +42,14 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-6 h-6" />
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <span className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-brand-700 transition-colors">
-                Uni<span className="text-brand-600">Learn</span>
+                The<span className="text-brand-600">KoKo</span>
               </span>
               <span className="block text-[10px] uppercase font-semibold tracking-wider text-slate-400">
-                Academic Discovery
+                Academic Resource Discovery
               </span>
             </div>
           </Link>

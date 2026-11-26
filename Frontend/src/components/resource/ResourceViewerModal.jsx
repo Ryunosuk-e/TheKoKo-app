@@ -175,7 +175,7 @@ export default function ResourceViewerModal({ resource, onClose }) {
         {/* Footer */}
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           <span className="text-xs text-slate-500">
-            UniLearn Academic Resource Registry
+            TheKoKo Academic Resource Registry
           </span>
           <button
             onClick={onClose}

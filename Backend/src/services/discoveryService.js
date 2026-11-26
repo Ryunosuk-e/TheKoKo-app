@@ -69,7 +69,7 @@ class DiscoveryService {
       const query = encodeURIComponent(`${topicTitle} computer science`);
       const response = await axios.get(`https://api.crossref.org/works?query=${query}&rows=${limit}&select=DOI,title,URL,author,abstract,publisher,created`, {
         timeout: 4500,
-        headers: { 'User-Agent': 'UniLearnAcademicBot/1.0 (mailto:admin@unilearn.edu.ng)' }
+        headers: { 'User-Agent': 'TheKoKoAcademicBot/1.0 (mailto:admin@thekoko.edu.ng)' }
       });
 
       if (response.data && response.data.message && response.data.message.items) {
@@ -220,7 +220,6 @@ class DiscoveryService {
 
     // If none matched or we need more, add high quality structured university video entry
     if (videos.length === 0) {
-      const videoId = 'HtSuA80QTyo'; // Fallback high quality lecture
       videos.push({
         title: `Comprehensive Lecture: ${topicTitle} in ${courseTitle}`,
         description: `In-depth university-level video breakdown of ${topicTitle}, exploring key principles, proof sketches, and practical examples.`,

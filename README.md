@@ -1,8 +1,9 @@
-# UniLearn (Academic Resource & Learning Discovery Platform)
+# TheKoKo (Academic Research & Learning Resource Discovery Platform)
 
 > **An Intelligent Academic Research and Learning Resource Discovery Platform for University Students**
+> *"Get the real koko of your academic courses"*
 
-UniLearn connects university course structures and Senate-approved course outlines directly with the wider body of educational knowledge across the internet. Unlike conventional learning management systems (LMS) that only host institutionally provided lecture slides, UniLearn **discovers, reviews, and organizes** existing online educational materials (videos, academic research papers, lecture monographs, interactive guides) according to university-specific courses and topics.
+TheKoKo connects university course structures and Senate-approved course outlines directly with the wider body of educational knowledge across the internet. Unlike conventional learning management systems (LMS) that only host institutionally provided lecture slides, TheKoKo **discovers, reviews, and organizes** existing online educational materials (videos, academic research papers, lecture monographs, interactive guides) according to university-specific courses and topics.
 
 Initially designed and configured for Nigerian university curricula (University of Lagos, University of Ibadan, Obafemi Awolowo University, FUTA, Covenant University, and Ahmadu Bello University).
 
@@ -104,9 +105,9 @@ Pre-configured accounts for testing each system actor:
 
 | Role | Email | Password | Details |
 | :--- | :--- | :--- | :--- |
-| **Student** | `femi.alabi@student.unilag.edu.ng` | `password123` | 300L Computer Science, UNILAG |
-| **Lecturer** | `dr.adeyemi@unilag.edu.ng` | `password123` | Senior Lecturer, Algorithms, UNILAG |
-| **Administrator** | `admin@unilearn.edu.ng` | `password123` | Central Academic Resource Administrator |
+| **Student** | `femi.alabi@student.unilag.edu.ng` | `password123` | Femi Alabi (300L Computer Science, UNILAG) |
+| **Lecturer** | `dr.adeyemi@unilag.edu.ng` | `password123` | Dr. Babatunde Adeyemi (Senior Lecturer, UNILAG) |
+| **Administrator** | `admin@thekoko.edu.ng` | `password123` | Central Academic Administrator |
 
 *(The Login page also provides **1-Click Demo Buttons** to autofill these credentials immediately).*
 
@@ -122,12 +123,12 @@ unilearn/
 │   │   │   ├── db.js              # PostgreSQL connection pool (pg)
 │   │   │   └── cloudinary.js      # Cloudinary storage integration
 │   │   ├── database/
-│   │   │   ├── schema.sql         # Database schema (universities, courses, outlines, resources, etc.)
+│   │   │   ├── schema.sql         # Database schema
 │   │   │   ├── migrate.js         # Migration executor
 │   │   │   ├── seed.js            # Nigerian university curricula seeder
 │   │   │   └── setup.js           # Combined setup script
 │   │   ├── middleware/
-│   │   │   ├── auth.js            # JWT verification & role authorization (student, lecturer, admin)
+│   │   │   ├── auth.js            # JWT verification & role authorization
 │   │   │   ├── upload.js          # Multer file upload & Cloudinary pipeline
 │   │   │   └── errorHandler.js    # Centralized error handler
 │   │   ├── services/
@@ -153,7 +154,7 @@ unilearn/
 │   │   ├── pages/
 │   │   │   ├── Home.jsx           # Landing page with search & featured courses
 │   │   │   ├── Login.jsx          # Sign-in with 1-click demo accounts
-│   │   │   ├── Register.jsx       # Student & Lecturer registration with university selector
+│   │   │   ├── Register.jsx       # Student & Lecturer registration
 │   │   │   ├── StudentDashboard.jsx# Student enrolled courses, bookmarks & notifications
 │   │   │   ├── CourseCatalog.jsx  # Universal course catalog with multi-factor filters
 │   │   │   ├── CourseDetail.jsx   # Syllabus outline & learning modules accordion

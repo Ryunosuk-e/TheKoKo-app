@@ -5,20 +5,20 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('unilearn_user');
+    const saved = localStorage.getItem('thekoko_user');
     return saved ? JSON.parse(saved) : null;
   });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadUser() {
-      const token = localStorage.getItem('unilearn_token');
+      const token = localStorage.getItem('thekoko_token');
       if (token) {
         try {
           const res = await api.get('/auth/me');
           if (res.data.success && res.data.user) {
             setUser(res.data.user);
-            localStorage.setItem('unilearn_user', JSON.stringify(res.data.user));
+            localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
           }
         } catch (err) {
           console.error('Session validation error:', err);
@@ -33,8 +33,8 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
     if (res.data.success) {
-      localStorage.setItem('unilearn_token', res.data.token);
-      localStorage.setItem('unilearn_user', JSON.stringify(res.data.user));
+      localStorage.setItem('thekoko_token', res.data.token);
+      localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
       setUser(res.data.user);
       return res.data.user;
     }
@@ -44,8 +44,8 @@ export function AuthProvider({ children }) {
   const register = async (userData) => {
     const res = await api.post('/auth/register', userData);
     if (res.data.success) {
-      localStorage.setItem('unilearn_token', res.data.token);
-      localStorage.setItem('unilearn_user', JSON.stringify(res.data.user));
+      localStorage.setItem('thekoko_token', res.data.token);
+      localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
       setUser(res.data.user);
       return res.data.user;
     }
@@ -53,8 +53,8 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
-    localStorage.removeItem('unilearn_token');
-    localStorage.removeItem('unilearn_user');
+    localStorage.removeItem('thekoko_token');
+    localStorage.removeItem('thekoko_user');
     setUser(null);
   };
 
@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
     const res = await api.put('/auth/profile', profileData);
     if (res.data.success) {
       setUser(res.data.user);
-      localStorage.setItem('unilearn_user', JSON.stringify(res.data.user));
+      localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
       return res.data.user;
     }
     throw new Error(res.data.message || 'Profile update failed');

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { GraduationCap, UserPlus, AlertCircle, Building2, BookOpen, Award } from 'lucide-react';
+import { Sparkles, UserPlus, AlertCircle, Building2, BookOpen, Award } from 'lucide-react';
 import api from '../services/api';
 
 export default function Register() {
@@ -92,11 +92,11 @@ export default function Register() {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white mx-auto flex items-center justify-center shadow-lg shadow-brand-500/20">
-            <GraduationCap className="w-7 h-7" />
+            <Sparkles className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Create UniLearn Account</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Create TheKoKo Account</h2>
           <p className="text-xs text-slate-500">
-            Join thousands of Nigerian university students discovering academic resources
+            Join thousands of Nigerian university students discovering the real koko of their courses
           </p>
         </div>
 

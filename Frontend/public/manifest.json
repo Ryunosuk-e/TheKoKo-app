@@ -1,6 +1,6 @@
 {
-  "name": "UniLearn - University Resource Discovery",
-  "short_name": "UniLearn",
+  "name": "TheKoKo - University Academic Resource Discovery",
+  "short_name": "TheKoKo",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",

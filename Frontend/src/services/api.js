@@ -10,7 +10,7 @@ const api = axios.create({
 // Interceptor to attach JWT token to all requests
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('unilearn_token');
+    const token = localStorage.getItem('thekoko_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -26,8 +26,8 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       // Don't auto-redirect on login failure attempts
       if (!window.location.pathname.includes('/login') && !window.location.pathname.includes('/register')) {
-        localStorage.removeItem('unilearn_token');
-        localStorage.removeItem('unilearn_user');
+        localStorage.removeItem('thekoko_token');
+        localStorage.removeItem('thekoko_user');
       }
     }
     return Promise.reject(error);

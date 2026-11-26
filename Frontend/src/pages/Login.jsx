@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { GraduationCap, LogIn, AlertCircle, ArrowRight, ShieldCheck, Award, User } from 'lucide-react';
+import { Sparkles, LogIn, AlertCircle, ArrowRight, ShieldCheck, Award, User } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -44,9 +44,9 @@ export default function Login() {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white mx-auto flex items-center justify-center shadow-lg shadow-brand-500/20">
-            <GraduationCap className="w-7 h-7" />
+            <Sparkles className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Sign in to UniLearn</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Sign in to TheKoKo</h2>
           <p className="text-xs text-slate-500">
             Access your university courses, lecture notes, and learning resources
           </p>
@@ -138,7 +138,7 @@ export default function Login() {
 
             <button
               type="button"
-              onClick={() => fillDemo('admin@unilearn.edu.ng')}
+              onClick={() => fillDemo('admin@thekoko.edu.ng')}
               className="px-3 py-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-xs flex items-center justify-between transition-colors text-left"
             >
               <div className="flex items-center gap-2">

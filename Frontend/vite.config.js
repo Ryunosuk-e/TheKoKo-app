@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'UniLearn Academic Discovery',
-        short_name: 'UniLearn',
+        name: 'TheKoKo Academic Discovery',
+        short_name: 'TheKoKo',
         description: 'Intelligent Academic Research and Learning Resource Discovery Platform',
         theme_color: '#1e3a8a',
         background_color: '#f8fafc',

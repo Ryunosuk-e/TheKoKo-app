@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-  GraduationCap, 
-  Search, 
   Sparkles, 
+  Search, 
   CheckCircle2, 
   BookOpen, 
   Compass, 
@@ -64,11 +63,11 @@ export default function Home() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-            Discover Academic Resources Mapped to Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 to-brand-500">Course Outline</span>
+            Get the Real <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 to-brand-500">KoKo</span> of Your Academic Courses
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-            UniLearn discovers, reviews, and organizes educational videos, lecture monographs, and academic papers from across the internet—structured directly by your university's courses and topics.
+            TheKoKo discovers, reviews, and organizes educational videos, lecture monographs, and academic research from across the internet—structured directly by your university's course outlines.
           </p>
 
           {/* Search Bar */}
@@ -219,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How UniLearn Works */}
+      {/* How TheKoKo Works */}
       <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 space-y-10 shadow-sm">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
@@ -227,7 +226,7 @@ export default function Home() {
           </span>
           <h2 className="text-3xl font-bold text-slate-900">Connecting Course Outlines to Global Knowledge</h2>
           <p className="text-sm text-slate-500">
-            Unlike standard learning management systems that only host lecturer slides, UniLearn discovers existing educational materials from across the internet and organizes them according to approved university course topics.
+            Unlike standard learning management systems that only host lecturer slides, TheKoKo discovers existing educational materials from across the internet and organizes them according to approved university course topics.
           </p>
         </div>
 

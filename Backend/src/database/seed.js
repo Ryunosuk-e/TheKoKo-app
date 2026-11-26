@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 
 async function seed() {
-  console.log('🌱 Starting UniLearn Database Seeding...');
+  console.log('🌱 Starting TheKoKo Database Seeding...');
 
   try {
     // Clear existing data (in dependency order)
@@ -120,14 +120,14 @@ async function seed() {
 
     const usersData = [
       {
-        full_name: 'UniLearn System Administrator',
-        email: 'admin@unilearn.edu.ng',
+        full_name: 'TheKoKo System Administrator',
+        email: 'admin@thekoko.edu.ng',
         role: 'admin',
         univId: univMap['UNILAG'],
         deptId: deptMap['UNILAG_CSC'],
         matric: 'ADM/2026/001',
         level: null,
-        bio: 'Central Academic Resource Reviewer & System Administrator for UniLearn.'
+        bio: 'Central Academic Resource Reviewer & System Administrator for TheKoKo.'
       },
       {
         full_name: 'Dr. Babatunde Adeyemi',
@@ -261,7 +261,7 @@ async function seed() {
     // 5. COURSE OUTLINES, MODULES & TOPICS FOR CSC 301 (UNILAG)
     console.log('📝 Seeding Outlines, Modules & Topics...');
     const csc301Id = courseMap['UNILAG_CSC 301'];
-    const adminId = userMap['admin@unilearn.edu.ng'];
+    const adminId = userMap['admin@thekoko.edu.ng'];
 
     await db.query(
       `INSERT INTO course_outlines (course_id, source_url, version, summary, uploaded_by)
@@ -366,7 +366,7 @@ async function seed() {
       topicMap[t.title] = res.rows[0].id;
     }
 
-    // Also seed modules & topics for CSC 201 (UNILAG) and CSC 315 (UI)
+    // Also seed modules & topics for CSC 201 (UNILAG)
     const csc201Id = courseMap['UNILAG_CSC 201'];
     const csc201ModRes = await db.query(
       `INSERT INTO learning_modules (course_id, module_title, description, order_index)
@@ -380,12 +380,11 @@ async function seed() {
     );
     topicMap['Control Flow and Recursive Functions'] = csc201TopRes.rows[0].id;
 
-    // 6. RESOURCES (Videos, Documents, Tutorials, Academic Papers)
+    // 6. RESOURCES
     console.log('🌐 Seeding Educational Resources...');
     const lecturerAdeyemiId = userMap['dr.adeyemi@unilag.edu.ng'];
 
     const resourcesData = [
-      // 1. YouTube Video - Approved
       {
         title: 'MIT 6.006: Introduction to Algorithms - Lecture 1: Algorithmic Thinking, Peak Finding',
         description: 'Comprehensive university lecture by MIT Prof. Erik Demaine detailing asymptotic analysis, loop invariants, and algorithmic efficiency.',
@@ -407,11 +406,10 @@ async function seed() {
           embedUrl: 'https://www.youtube.com/embed/HtSuA80QTyo'
         }
       },
-      // 2. "From Lecturer" - Approved Material from Dr. Adeyemi
       {
         title: 'CSC 301 Comprehensive Lecture Monograph: Asymptotic Analysis & Master Theorem',
         description: 'Official UNILAG Computer Science Department course notes authored by Dr. Babatunde Adeyemi. Contains step-by-step proofs of Master Theorem and Nigerian university exam review questions.',
-        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/unilearn/csc301_asymptotic_adeyemi.pdf',
+        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/thekoko/csc301_asymptotic_adeyemi.pdf',
         resource_type: 'document',
         source_name: 'Dr. Babatunde Adeyemi (UNILAG Faculty)',
         source_type: 'lecturer_upload',
@@ -429,7 +427,6 @@ async function seed() {
           downloadable: true
         }
       },
-      // 3. Interactive Tutorial - Approved
       {
         title: 'GeeksforGeeks: Analysis of Algorithms - Big-O Analysis & Recurrence Relations',
         description: 'Step-by-step interactive visual tutorial demonstrating worst-case analysis with code snippets in C++, Python, and Java.',
@@ -449,7 +446,6 @@ async function seed() {
           languages: ['C++', 'Python', 'Java']
         }
       },
-      // 4. Video - Binary Search Trees & AVL - Approved
       {
         title: 'Abdul Bari: AVL Tree - Insertion and Rotations (LL, RR, LR, RL)',
         description: 'World-renowned algorithmic educator Abdul Bari explains AVL balancing with detailed whiteboard demonstrations of single and double rotations.',
@@ -469,11 +465,10 @@ async function seed() {
           embedUrl: 'https://www.youtube.com/embed/jDM6_TnYIqE'
         }
       },
-      // 5. "From Lecturer" - Approved - Dr. Adeyemi AVL Implementation
       {
         title: 'UNILAG Lab Manual: Implementing Self-Balancing AVL Trees with Rotations',
         description: 'Hands-on laboratory guide with starter code and unit test cases for CSC 301 practical sessions, written by Dr. Adeyemi.',
-        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/unilearn/avl_tree_lab_manual.pdf',
+        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/thekoko/avl_tree_lab_manual.pdf',
         resource_type: 'document',
         source_name: 'Dr. Babatunde Adeyemi (UNILAG Faculty)',
         source_type: 'lecturer_upload',
@@ -490,7 +485,6 @@ async function seed() {
           downloadable: true
         }
       },
-      // 6. Video - Dynamic Programming - Approved
       {
         title: 'FreeCodeCamp: Dynamic Programming - Learn to Solve Algorithmic Problems & Coding Challenges',
         description: 'In-depth 5-hour comprehensive masterclass by Alvin Zablan covering memoization recipes, tabulation formulas, grid traveler, and knapsack.',
@@ -510,7 +504,6 @@ async function seed() {
           embedUrl: 'https://www.youtube.com/embed/oBt53YbR9Kk'
         }
       },
-      // 7. Academic Paper - Approved
       {
         title: 'Stanford CS161: Dynamic Programming Theory & Bellman Equations',
         description: 'Rigorous scholarly lecture notes on optimal substructure, recurrence relations, and DAG formulation of dynamic programming.',
@@ -530,7 +523,6 @@ async function seed() {
           downloadable: true
         }
       },
-      // 8. Video - Graph BFS/DFS - Approved
       {
         title: 'William Fiset: Graph Theory - Breadth First Search (BFS) & Shortest Path',
         description: 'Visual walkthrough of BFS queue logic, adjacency list iteration, and grid dungeon problem exploration.',
@@ -550,10 +542,9 @@ async function seed() {
           embedUrl: 'https://www.youtube.com/embed/oDqjPvD54Ss'
         }
       },
-      // 9. PENDING EXTERNAL RESOURCE (In Admin Review Queue)
       {
         title: 'Coursera Open Preview: Graph Search Algorithms & Connectivity',
-        description: 'Candidate educational module discovered automatically by UniLearn Intelligent Discovery engine waiting for administrative review.',
+        description: 'Candidate educational module discovered automatically by TheKoKo Intelligent Discovery engine waiting for administrative review.',
         resource_url: 'https://www.coursera.org/lecture/algorithms-graphs-data-structures/bfs-walkthrough-6h3jK',
         resource_type: 'video',
         source_name: 'Coursera Open',
@@ -565,15 +556,14 @@ async function seed() {
         thumbnail_url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80',
         topicTitle: 'Graph Representation and Traversal (BFS & DFS)',
         metadata: {
-          discoveryEngine: 'UniLearn Web Discovery v1',
+          discoveryEngine: 'TheKoKo Web Discovery Engine',
           discoveredAt: new Date().toISOString()
         }
       },
-      // 10. PENDING LECTURER SUBMISSION (In Admin Review Queue)
       {
         title: 'Prof. Okonkwo: Advanced Process Scheduling in Modern Linux Kernels',
         description: 'Supplementary monograph submitted by Prof. Ngozi Okonkwo for review prior to student publication.',
-        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/unilearn/linux_kernel_scheduling.pdf',
+        resource_url: 'https://res.cloudinary.com/rusjpfao/raw/upload/v1700000000/thekoko/linux_kernel_scheduling.pdf',
         resource_type: 'document',
         source_name: 'Prof. Ngozi Okonkwo (UI Faculty)',
         source_type: 'lecturer_upload',
@@ -621,7 +611,6 @@ async function seed() {
         );
       }
 
-      // If lecturer upload, log into resource_submissions
       if (r.is_from_lecturer && r.lecturer_id) {
         await db.query(
           `INSERT INTO resource_submissions (resource_id, submitted_by, review_status, notes)
@@ -630,7 +619,6 @@ async function seed() {
         );
       }
 
-      // If approved, log admin approval
       if (r.status === 'approved') {
         await db.query(
           `INSERT INTO resource_approvals (resource_id, admin_id, decision, review_comment)
@@ -639,7 +627,6 @@ async function seed() {
         );
       }
 
-      // Add a bookmark for student Femi on the lecturer's resource
       if (r.is_from_lecturer && r.status === 'approved' && r.title.includes('Monograph')) {
         await db.query(
           `INSERT INTO bookmarks (user_id, resource_id, notes)
@@ -654,13 +641,13 @@ async function seed() {
     await db.query(
       `INSERT INTO notifications (user_id, title, message, type, link)
        VALUES 
-       ($1, 'Welcome to UniLearn!', 'Welcome to UniLearn! Discover curated educational resources mapped directly to your UNILAG Computer Science course outline.', 'system', '/dashboard'),
+       ($1, 'Welcome to TheKoKo!', 'Welcome to TheKoKo! Discover curated educational resources mapped directly to your UNILAG Computer Science course outline.', 'system', '/dashboard'),
        ($1, 'New Lecturer Material Published', 'Dr. Babatunde Adeyemi uploaded a new monograph for CSC 301: Asymptotic Analysis.', 'new_resource', '/courses/' || $2),
        ($3, 'Material Approved', 'Your submitted monograph for CSC 301 has been reviewed and approved by the administrator.', 'submission_approved', '/lecturer/dashboard')`,
       [studentFemiId, csc301Id, lecturerAdeyemiId]
     );
 
-    // 8. ASSESSMENTS / SELF-CHECK QUIZ (Section 1.3 Objective 10)
+    // 8. ASSESSMENTS
     console.log('🎯 Seeding Self-Check Knowledge Assessments...');
     const asymptoticTopicId = topicMap['Asymptotic Notations and Algorithm Complexity'];
     if (asymptoticTopicId) {
@@ -692,7 +679,7 @@ async function seed() {
       );
     }
 
-    console.log('🎉 UniLearn Database successfully seeded with Nigerian university curricula!');
+    console.log('🎉 TheKoKo Database successfully seeded with Nigerian university curricula!');
     process.exit(0);
   } catch (error) {
     console.error('❌ Seeding failed:', error);

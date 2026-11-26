@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Heart, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Sparkles, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -11,14 +11,14 @@ export default function Footer() {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
-                <GraduationCap className="w-5 h-5" />
+                <Sparkles className="w-5 h-5" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                Uni<span className="text-brand-400">Learn</span>
+                The<span className="text-brand-400">KoKo</span>
               </span>
             </div>
             <p className="text-xs leading-relaxed max-w-sm text-slate-400">
-              An intelligent academic research and learning resource discovery platform connecting Nigerian university course outlines with the vast body of educational knowledge across the internet.
+              An intelligent academic research and learning resource discovery platform connecting Nigerian university course outlines with the vast body of educational knowledge across the internet. Get the real koko of your courses.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} UniLearn Academic Research Platform. Built for Nigerian Universities.</p>
+          <p>© {new Date().getFullYear()} TheKoKo App. Built for Nigerian Universities.</p>
           <div className="flex items-center gap-1">
             <span>Powered by Intelligent Educational Resource Discovery</span>
           </div>
