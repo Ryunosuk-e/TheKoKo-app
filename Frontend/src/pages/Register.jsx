@@ -245,7 +245,7 @@ export default function Register() {
               >
                 {universities.map(u => (
                   <option key={u.id} value={u.id}>
-                    {u.short_code} - {u.name}
+                    {u.code || u.short_code} - {u.name}
                   </option>
                 ))}
               </select>

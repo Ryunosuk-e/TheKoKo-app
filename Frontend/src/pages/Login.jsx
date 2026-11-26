@@ -107,7 +107,7 @@ export default function Login() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="femi@student.unilag.edu.ng"
+                placeholder="femi.alabi@student.unilag.edu.ng"
                 className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 text-sm text-slate-900 focus:outline-none transition-all placeholder:text-slate-400 bg-slate-50/50 focus:bg-white"
               />
             </div>
@@ -175,7 +175,7 @@ export default function Login() {
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => fillDemo('femi.adebayo@student.unilag.edu.ng')}
+            onClick={() => fillDemo('femi.alabi@student.unilag.edu.ng')}
             className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition-all shadow-sm"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -188,7 +188,7 @@ export default function Login() {
           </button>
           <button
             type="button"
-            onClick={() => fillDemo('adeyemi@unilag.edu.ng')}
+            onClick={() => fillDemo('dr.adeyemi@unilag.edu.ng')}
             className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition-all shadow-sm"
           >
             <svg className="w-4 h-4 fill-[#1877F2]" viewBox="0 0 24 24">
@@ -206,7 +206,7 @@ export default function Login() {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => fillDemo('femi.adebayo@student.unilag.edu.ng')}
+              onClick={() => fillDemo('femi.alabi@student.unilag.edu.ng')}
               className="px-2 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-bold flex flex-col items-center gap-1 transition-all"
             >
               <GraduationCap className="w-4 h-4" />
@@ -214,7 +214,7 @@ export default function Login() {
             </button>
             <button
               type="button"
-              onClick={() => fillDemo('adeyemi@unilag.edu.ng')}
+              onClick={() => fillDemo('dr.adeyemi@unilag.edu.ng')}
               className="px-2 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 text-[11px] font-bold flex flex-col items-center gap-1 transition-all"
             >
               <Award className="w-4 h-4" />
@@ -222,7 +222,7 @@ export default function Login() {
             </button>
             <button
               type="button"
-              onClick={() => fillDemo('admin@thekoko.ng')}
+              onClick={() => fillDemo('admin@thekoko.edu.ng')}
               className="px-2 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold flex flex-col items-center gap-1 transition-all"
             >
               <ShieldCheck className="w-4 h-4" />

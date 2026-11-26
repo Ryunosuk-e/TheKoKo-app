@@ -31,25 +31,33 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
-    const res = await api.post('/auth/login', { email, password });
-    if (res.data.success) {
-      localStorage.setItem('thekoko_token', res.data.token);
-      localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
-      setUser(res.data.user);
-      return res.data.user;
+    try {
+      const res = await api.post('/auth/login', { email, password });
+      if (res.data.success) {
+        localStorage.setItem('thekoko_token', res.data.token);
+        localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
+        setUser(res.data.user);
+        return res.data.user;
+      }
+      throw new Error(res.data.message || 'Login failed');
+    } catch (err) {
+      throw new Error(err.response?.data?.message || err.message || 'Login failed');
     }
-    throw new Error(res.data.message || 'Login failed');
   };
 
   const register = async (userData) => {
-    const res = await api.post('/auth/register', userData);
-    if (res.data.success) {
-      localStorage.setItem('thekoko_token', res.data.token);
-      localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
-      setUser(res.data.user);
-      return res.data.user;
+    try {
+      const res = await api.post('/auth/register', userData);
+      if (res.data.success) {
+        localStorage.setItem('thekoko_token', res.data.token);
+        localStorage.setItem('thekoko_user', JSON.stringify(res.data.user));
+        setUser(res.data.user);
+        return res.data.user;
+      }
+      throw new Error(res.data.message || 'Registration failed');
+    } catch (err) {
+      throw new Error(err.response?.data?.message || err.message || 'Registration failed');
     }
-    throw new Error(res.data.message || 'Registration failed');
   };
 
   const logout = () => {
